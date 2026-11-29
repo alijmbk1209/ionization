@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشروع التأين — نسخة 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* MOOD: scientific, calm, clean
+   COLOUR: deep cobalt main, warm orange accent only for buttons & electrons, soft neutrals
+   TYPE: Tajawal headings + IBM Plex Sans Arabic body; 44/26/17
+   SPACING: 4/8/16/24/32/48, radius 16, soft shadows */
+:root{--m:#3557c4;--n:#1f9d55;--s:#8a63d2;--g:#ff8a3d;color-scheme:light dark;--bg:light-dark(#e3e9f8,#0e1220);--ink:light-dark(#161b2e,#e8ebf5);--mut:light-dark(#5b6378,#9aa3bd);--card:light-dark(#f3f6fd,#161c30);--line:light-dark(#cfd8f0,#252c45);--teal:light-dark(#22408f,#1b2a5c);--teal2:light-dark(#3557c4,#7f9cff);--el:#ff8a3d;--cat:light-dark(#2f5bd3,#8aa8ff);--an:light-dark(#d1452b,#ff8f78);--sh:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Tajawal",sans-serif;font-weight:800;line-height:1.2;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(32px,5.5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px;font-weight:700}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:auto}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:8px max(5vw,16px)}
+nav b{font-family:"Tajawal";font-weight:800;margin-inline-end:auto;font-size:19px;color:var(--teal2)}
+nav a{color:var(--mut);text-decoration:none;padding:8px 14px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;font-weight:600;font-size:15.5px}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--el);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero p{font-size:18.5px;color:var(--mut);max-width:32em;margin:0 0 24px}
+.by{color:var(--mut);margin:0 0 8px;font-weight:600}.by b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.atomwrap{background:var(--teal);border-radius:32px;padding:24px;box-shadow:var(--sh)}
+.atom{width:100%;max-width:420px;aspect-ratio:1;margin:auto;display:block}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pick{all:unset;cursor:pointer;background:var(--card);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.pick:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,30,60,.06),0 16px 32px rgba(20,30,60,.1)}.pick:focus-visible{outline:3px solid var(--el)}
+.pick i{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--teal2) 12%,transparent);color:var(--teal2);display:grid;place-items:center}
+.pick i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pick b{font-family:"Tajawal";font-weight:800;font-size:19px}.pick small{color:var(--mut);font-size:15px;line-height:1.5}
+button{font:600 16px "IBM Plex Sans Arabic";min-height:48px;padding:8px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:filter .15s}
+button:hover{filter:brightness(.97)}
+button.pri{background:var(--el);color:#231103;border-color:transparent}
+button:disabled{opacity:.4;cursor:not-allowed}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:24px}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--card);box-shadow:var(--sh);border-radius:24px;padding:clamp(24px,4vw,48px);min-height:min(66vh,520px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.slide.cover{background:var(--teal);color:#fff}
+.slide p,.slide li{font-size:18px;max-width:36em}.slide li{margin-bottom:8px}.slide ul{padding-inline-start:1.2em;margin:0}
+.eq{background:var(--bg);border-radius:16px;padding:24px;font:700 22px "Tajawal";text-align:center;direction:ltr;color:var(--teal2)}
+.cover .eq{background:rgba(255,255,255,.1);color:#fff}
+.ctrl{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:24px}
+.dots{display:flex;gap:6px}.dots span{width:8px;height:8px;border-radius:8px;background:var(--line);transition:width .2s}.dots span.on{background:var(--el);width:24px}
+.tag{display:inline-block;font:700 12.5px "IBM Plex Sans Arabic";background:color-mix(in srgb,var(--el) 18%,transparent);color:light-dark(#9a4300,#ffb27e);padding:2px 10px;border-radius:99px;vertical-align:middle;margin-inline-start:6px}
+.cat{color:var(--cat);font-weight:700}.an{color:var(--an);font-weight:700}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px}
+.panel{background:var(--card);box-shadow:var(--sh);border-radius:24px;padding:24px}
+.els{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;direction:ltr}
+.els button{padding:4px 0;min-height:48px;border-radius:10px;font:700 15px "Tajawal";display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;background:var(--bg);border-color:transparent}
+.els button small{font:400 10px "IBM Plex Sans Arabic";color:var(--mut)}
+.els button.on{background:var(--teal2);color:#fff}.els button.on small{color:#e3e9ff}
+.stage{background:var(--teal);border-radius:24px;color:#fff;display:flex;flex-direction:column;align-items:center;padding:24px 16px;box-shadow:var(--sh)}
+.stage svg{width:100%;max-width:360px;aspect-ratio:1}
+.stage .gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.sym{font:800 clamp(40px,6vw,56px) "Tajawal";direction:ltr}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.facts div{background:var(--bg);border-radius:12px;padding:12px 16px}.facts small{color:var(--mut);display:block;font-size:13.5px}.facts b{font:700 19px "Tajawal"}
+.msg{border-radius:12px;padding:12px 16px;background:var(--bg);border-inline-start:4px solid var(--teal2);min-height:3.2em;font-size:16px}
+.msg.warn{border-color:var(--el)}.msg.good{border-color:#1f9d55}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--card);border-radius:14px;box-shadow:var(--sh);margin:0 0 20px}.tabs button{border:0;background:transparent;min-height:44px;color:var(--mut)}.tabs button[aria-selected=true]{background:var(--teal2);color:#fff}
+#v-lab.chal-mode .els,#v-lab.chal-mode .legend{display:none}#v-lab.chal-mode .chal{margin-top:0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 0;font-size:14px;color:var(--mut)}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:6px;vertical-align:-1px}
+.els button{border-bottom:3px solid var(--t)}
+.chal{display:none;margin-top:16px;border-radius:16px;padding:16px;background:color-mix(in srgb,var(--el) 14%,var(--card));border:1px solid color-mix(in srgb,var(--el) 40%,transparent)}
+.chal.on{display:block}.chal b{font:800 22px "Tajawal"}.chal .row{justify-content:flex-start;margin:8px 0 0}
+#v-slides:fullscreen{background:var(--bg);display:flex;align-items:center;overflow:auto}#v-slides:fullscreen .wrap{width:100%}
+.fig{position:relative;height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.big{height:340px}
+.note{color:var(--mut);font-size:14px}
+.q{max-width:720px;margin:auto}.q>*{}
+#quizbox{background:var(--card);box-shadow:var(--sh);border-radius:24px;padding:clamp(24px,4vw,40px)}
+.opts{display:grid;gap:8px;margin:16px 0}
+.opts button{text-align:start;padding:12px 16px;background:var(--bg);border-color:transparent}
+.opts button.ok{background:#1f9d55;color:#fff}.opts button.no{background:var(--an);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--el);transition:width .3s}
+footer{text-align:center;color:var(--mut);padding:32px 16px;font-size:14.5px}
+.spin{transform-origin:200px 200px;animation:sp linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.pick,.dots span{transition:none}}
+@media(max-width:900px){.hero .wrap,.lab,.slide{grid-template-columns:minmax(0,1fr)}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}.atomwrap{max-width:360px;width:100%;margin:auto}}
+@media(max-width:600px){.picks{grid-template-columns:minmax(0,1fr)}.els{grid-template-columns:repeat(6,minmax(0,1fr))}nav b{display:none}nav{flex-wrap:nowrap;overflow-x:auto;justify-content:space-between}nav a{flex:none;padding:8px 10px}.slide p,.slide li{font-size:16.5px}.cta button{flex:1}}
+</style>
+</head>
+<body>
+<nav>
+  <b>مشروع التأين</b>
+  <a href="#home">الرئيسية</a><a href="#slides">العرض</a><a href="#lab">مختبر التأين</a><a href="#quiz">اختبر نفسك</a>
+</nav>
+
+<section class="view" id="v-home">
+  <div class="band hero"><div class="wrap">
+    <div>
+      <p class="by">مشروع كيمياء STEM</p>
+      <h1>مرحبًا بكم في مشروع تأين الذرات</h1>
+      <p>كيف تفقد الذرة إلكترونًا أو تكسبه فتصير أيونًا موجبًا أو سالبًا؟ تعرّف على الفكرة، ثم جرّبها بنفسك في المختبر.</p>
+      <div class="cta"><button class="pri" data-go="slides">ابدأ العرض</button><button data-go="lab">جرّب المختبر</button></div>
+    </div>
+    <div class="atomwrap"><svg class="atom" viewBox="0 0 400 400" aria-label="ذرة متحركة">
+      <defs><radialGradient id="ng"><stop offset="0" stop-color="#9fb4ff"/><stop offset="1" stop-color="#3557c4"/></radialGradient>
+      <path id="o1" d="M40 200a160 60 0 1 0 320 0a160 60 0 1 0-320 0"/></defs>
+      <circle cx="200" cy="200" r="120" fill="#fff" opacity=".05"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2">
+        <use href="#o1"/><use href="#o1" transform="rotate(60 200 200)"/><use href="#o1" transform="rotate(120 200 200)"/>
+      </g>
+      <circle cx="200" cy="200" r="30" fill="url(#ng)"/><text x="200" y="208" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">+</text>
+      <g fill="#ff8a3d">
+        <circle r="9"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#o1"/></animateMotion></circle>
+        <g transform="rotate(60 200 200)"><circle r="9"><animateMotion dur="4.2s" repeatCount="indefinite" begin="-1s"><mpath href="#o1"/></animateMotion></circle></g>
+        <g transform="rotate(120 200 200)"><circle r="9"><animateMotion dur="5s" repeatCount="indefinite" begin="-2s"><mpath href="#o1"/></animateMotion></circle></g>
+        <circle r="8" cx="330" cy="90"><animate attributeName="cx" values="300;390" dur="3s" repeatCount="indefinite"/><animate attributeName="cy" values="110;20" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="3s" repeatCount="indefinite"/></circle>
+      </g>
+      <text x="350" y="60" fill="#ff8a3d" font-size="18" direction="ltr">e⁻</text>
+    </svg></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>اختر من أين تبدأ</h2>
+    <div class="picks">
+      <button class="pick" data-go="slides"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i><b>العرض</b><small>شرح التأين خطوة خطوة في شرائح</small></button>
+      <button class="pick" data-go="lab"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/></svg></i><b>مختبر التأين</b><small>اختر عنصرًا وانزع أو أضف إلكترونات بنفسك</small></button>
+      <button class="pick" data-go="quiz"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></i><b>اختبر نفسك</b><small>أسئلة سريعة تقيس فهمك</small></button>
+    </div>
+  </div></div>
+</section>
+
+<section class="view band" id="v-slides"><div class="wrap">
+  <div class="deck" id="deck"></div>
+  <div class="ctrl"><button id="prev">السابق</button><div class="dots" id="dots"></div><button class="pri" id="next">التالي</button><button id="fs" title="ملء الشاشة">ملء الشاشة</button></div>
+</div></section>
+
+<section class="view band" id="v-lab"><div class="wrap">
+  <h2>مختبر التأين</h2>
+  <p class="note" style="font-size:15.5px">اختر عنصرًا، ثم انزع إلكترونًا (أيون موجب) أو أضف إلكترونًا (أيون سالب) وشوف وش يصير.</p>
+  <div class="tabs" role="tablist"><button role="tab" id="t-free" aria-selected="true">تجربة حرة</button><button role="tab" id="t-chal" aria-selected="false">التحدي</button></div>
+  <div class="lab">
+    <div class="panel">
+      <div class="els" id="els"></div>
+      <div class="legend"><span><i style="background:var(--m)"></i>فلز</span><span><i style="background:var(--n)"></i>لافلز</span><span><i style="background:var(--s)"></i>شبه فلز</span><span><i style="background:var(--g)"></i>غاز نبيل</span></div>
+      <div class="chal" id="chal"></div>
+      <div class="facts" id="facts"></div>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div class="stage">
+      <div class="sym" id="sym"></div>
+      <div id="kind" style="font-weight:600"></div>
+      <svg id="bohr" viewBox="0 0 400 400"></svg>
+      <div class="row">
+        <button class="pri" id="rem" >انزع إلكترون</button>
+        <button id="add" class="gh">أضف إلكترون</button>
+        <button id="rst" class="gh">أرجعها متعادلة</button>
+      </div>
+      <div class="ltr" id="cfg" style="font:600 18px 'Tajawal'"></div>
+    </div>
+  </div>
+  </div></section>
+
+<section class="view band" id="v-quiz"><div class="wrap q" id="quizbox"></div></section>
+
+<footer>مشروع كيمياء STEM · تأين الذرات</footer>
+
+<script>
+{
+const E=[["H","هيدروجين",[1312]],["He","هيليوم",[2372,5251]],["Li","ليثيوم",[520,7298,11815]],["Be","بيريليوم",[900,1757,14849,21007]],["B","بورون",[801,2427,3660,25026,32827]],["C","كربون",[1086,2353,4621,6223,37831,47277]],["N","نيتروجين",[1402,2856,4578,7475,9445,53267,64360]],["O","أكسجين",[1314,3388,5300,7469,10990,13327,71330,84078]],["F","فلور",[1681,3374,6050,8408,11023,15164,17868,92038,106434]],["Ne","نيون",[2081,3952,6122,9371,12177,15238,19999,23069,115379,131432]],["Na","صوديوم",[496,4562,6910,9543,13354,16613,20117,25496,28932,141362,159076]],["Mg","مغنيسيوم",[738,1451,7733,10543,13630,18020,21711,25661,31653,35458,169988,189368]],["Al","ألومنيوم",[578,1817,2745,11577,14842,18379,23326,27465,31853,38473,42647,201266,222316]],["Si","سيليكون",[787,1577,3232,4356,16091,19805,23780,29287,33878,38726,45962,50502,235196,257923]],["P","فوسفور",[1012,1907,2914,4964,6274,21267,25431,29872,35905,40950,46261,54110,59024,271791,296195]],["S","كبريت",[1000,2252,3357,4556,7004,8496,27107,31719,36621,43177,48710,54460,62930,68216,311048,337138]],["Cl","كلور",[1251,2298,3822,5158,6540,9362,11018,33604,38600,43961,51068,57119,63363,72341,78095,352994,380760]],["Ar","أرغون",[1521,2666,3931,5771,7238,8781,11995,13842,40760,46186,52002,59653,66199,72918,82473,88576,397605,427066]]];
+const TYPE={H:'n',He:'g',Li:'m',Be:'m',B:'s',C:'n',N:'n',O:'n',F:'n',Ne:'g',Na:'m',Mg:'m',Al:'m',Si:'s',P:'n',S:'n',Cl:'n',Ar:'g'};
+const TN={m:'فلز',n:'لافلز',s:'شبه فلز',g:'غاز نبيل'};
+const ION={H:1,Li:1,Be:2,N:-3,O:-2,F:-1,Na:1,Mg:2,Al:3,P:-3,S:-2,Cl:-1};
+const sup=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+const chg=c=>c===0?'':(Math.abs(c)>1?sup(Math.abs(c)):'')+(c>0?'⁺':'⁻');
+const fmt=n=>n.toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+
+/* routing */
+const views=['home','slides','lab','quiz'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
+  views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+
+/* slides */
+const S=[
+ {c:1,h:"التأين: كيف تصير الذرة أيونًا؟",p:"مشروع كيمياء STEM",eq:"X → X⁺ + e⁻"},
+ {h:"الذرة المتعادلة",p:"في الذرة العادية عدد البروتونات الموجبة في النواة يساوي عدد الإلكترونات السالبة حولها، فتكون الشحنة الكلية صفرًا.",eq:"Na: 11p⁺ , 11e⁻ → 0"},
+ {h:"ما هو التأين؟",p:"التأين عملية تفقد فيها الذرة إلكترونًا أو أكثر، أو تكسبه، فيختل التوازن بين الشحنات وتتحول الذرة إلى <b>أيون</b> له شحنة كهربائية.",eq:"ذرة ⇄ أيون"},
+ {h:"نوعان من الأيونات",l:["<span class='cat'>أيون موجب (كاتيون)</span>: ذرة فقدت إلكترونات، غالبًا الفلزات مثل الصوديوم والمغنيسيوم.","<span class='an'>أيون سالب (أنيون)</span>: ذرة كسبت إلكترونات، غالبًا اللافلزات مثل الكلور والأكسجين."],eq:"Na → Na⁺ + e⁻\nCl + e⁻ → Cl⁻"},
+ {h:"لماذا تتأين الذرات؟",p:"الذرات تميل للوصول إلى توزيع إلكتروني مستقر مثل الغازات النبيلة (ثمانية إلكترونات في الغلاف الأخير، أو إلكترونين مثل الهيليوم). الفلزات تفقد إلكتروناتها الخارجية القليلة، واللافلزات تكسب ما ينقصها.",eq:"Mg → Mg²⁺ + 2e⁻\nO + 2e⁻ → O²⁻"},
+ {h:"كيف نعرف شحنة الأيون؟",l:["عدد البروتونات لا يتغير أبدًا.","الشحنة = عدد البروتونات − عدد الإلكترونات.","فقد إلكترونين ⇐ شحنة +2، كسب إلكترون ⇐ شحنة −1."],eq:"Na⁺: 11p⁺ − 10e⁻ = +1"},
+ {h:"التأين في حياتنا",l:["<b>ملح الطعام</b> NaCl مكوّن من أيونات Na⁺ و Cl⁻.","<b>البطاريات</b> تشتغل بحركة الأيونات.","<b>الشفق القطبي</b>: جسيمات الشمس تؤين غازات الجو فتتوهج.","<b>كاشف الدخان</b>: يؤين الهواء ويحس لما يدخل الدخان."],eq:"Na⁺ + Cl⁻ → NaCl"},
+ {c:1,h:"الخلاصة",p:"التأين = كسب أو فقد إلكترونات. الفقد يعطي أيونًا موجبًا والكسب يعطي سالبًا، والذرات تتأين لتصل إلى توزيع مستقر مثل الغازات النبيلة. جرّبها بنفسك في المختبر!",eq:"شكرًا لكم"}];
+$('deck').innerHTML=S.map(s=>`<article class="slide${s.c?' cover':''}"><div><h2>${s.h}</h2>${s.p?`<p>${s.p}</p>`:''}${s.l?`<ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div><div class="eq">${s.eq.replace(/\n/g,'<br>')}</div></article>`).join('');
+$('dots').innerHTML=S.map(()=>'<span></span>').join('');
+let cur=0;const slides=[...$('deck').children];
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});mark()};
+const mark=()=>{[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===cur));$('prev').disabled=cur===0;$('next').disabled=cur===S.length-1};
+$('fs').onclick=()=>{try{const v=$('v-slides'),d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const f=v.requestFullscreen||v.webkitRequestFullscreen;const r=f&&f.call(v);if(r&&r.catch)r.catch(()=>{})}}catch(e){}};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);mark()}}),{root:$('deck'),threshold:[.6]});
+slides.forEach(s=>io.observe(s));mark();
+addEventListener('keydown',e=>{if(!$('v-slides').classList.contains('on'))return;if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
+
+/* lab */
+let Z=11,ne=11,target=0,won=0;
+const NOB={2:'He',10:'Ne',18:'Ar'};
+const core=z=>z<=2?0:z<=10?2:10, nextN=z=>z<=2?2:z<=10?10:18;
+const common=y=>ION[y]?y+chg(ION[y]):TYPE[y]==='g'?'لا يتأين بسهولة':'نادرًا ما يكوّن أيونًا بسيطًا';
+$('els').innerHTML=E.map((e,i)=>`<button data-z="${i+1}" style="--t:var(--${TYPE[e[0]]})" aria-label="${e[1]}">${e[0]}<small>${i+1}</small></button>`).join('');
+$('els').onclick=e=>{const b=e.target.closest('button');if(!b)return;Z=+b.dataset.z;ne=Z;say('');render()};
+const shells=n=>[Math.min(n,2),Math.min(Math.max(n-2,0),8),Math.max(n-10,0)];
+function config(n){const o=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6]];let r=[],k=n;for(const[s,m]of o){if(k<=0)break;const t=Math.min(k,m);r.push(s+sup(t));k-=t}return r.join(' ')||'لا توجد إلكترونات'}
+const say=(t,c='')=>{const m=$('msg');m.className='msg '+c;m.innerHTML=t||'اضغط «انزع إلكترون» أو «أضف إلكترون» وشوف وش يصير.'};
+function bohr(){const sh=shells(ne),R=[72,122,172],dur=[6,10,15],per=Z<=2?1:Z<=10?2:3,need=sh[2]?3:sh[1]?2:1,show=Math.max(per,need);
+  let s=`<g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2">${R.slice(0,show).map((r,i)=>`<circle cx="200" cy="200" r="${r}" ${sh[i]?'':'stroke-dasharray="4 6"'}/>`).join('')}</g>`;
+  sh.forEach((n,i)=>{if(!n)return;let g='';for(let k=0;k<n;k++){const a=k/n*2*Math.PI-Math.PI/2;g+=`<circle cx="${200+R[i]*Math.cos(a)}" cy="${200+R[i]*Math.sin(a)}" r="9" fill="#ff8a3d"/>`}s+=`<g class="spin" style="animation-duration:${dur[i]}s">${g}</g>`});
+  s+=`<circle cx="200" cy="200" r="42" fill="#3557c4"/><text x="200" y="196" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" direction="ltr">${Z} p⁺</text><text x="200" y="220" text-anchor="middle" fill="#dbe3ff" font-size="13">النواة</text>`;
+  $('bohr').innerHTML=s}
+function fly(out){const sh=shells(out?ne+1:ne),R=[72,122,172];let i=sh[2]?2:sh[1]?1:0;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',200+R[i]);c.setAttribute('cy',200);c.setAttribute('r',9);c.setAttribute('fill','#ff8a3d');$('bohr').appendChild(c);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!c.animate){c.remove();return}
+  const k=[{transform:'translate(0,0)',opacity:1},{transform:'translate(160px,-160px)',opacity:0}];
+  const a=c.animate(out?k:k.reverse(),{duration:700,easing:'ease-out'});a.onfinish=()=>c.remove()}
+function render(){const e=E[Z-1],y=e[0],c=Z-ne;
+  document.querySelectorAll('#els button').forEach(b=>b.classList.toggle('on',+b.dataset.z===Z));
+  $('sym').textContent=y+chg(c);
+  $('kind').innerHTML=c===0?'ذرة متعادلة':c>0?`<span style="color:#c9d6ff">أيون موجب (كاتيون) +${c}</span>`:`<span style="color:#ffc2b3">أيون سالب (أنيون) ${c}</span>`;
+  $('cfg').textContent=config(ne);bohr();
+  const last=ne?shells(ne).filter(x=>x).pop():0;
+  $('facts').innerHTML=[["العنصر",e[1]],["البروتونات / الإلكترونات",`<span class="ltr">${Z} / ${ne}</span>`],["الشحنة",`<span class="ltr">${c>0?'+'+c:c}</span>`],["إلكترونات الغلاف الأخير",`<span class="ltr">${last}</span>`],["الأيون الشائع",target>0?"؟ (هذا التحدي)":ION[y]?`<span class="ltr">${common(y)}</span>`:common(y)],["النوع",TN[TYPE[y]]]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+  $('rem').disabled=ne===0;checkChal()}
+$('rem').onclick=()=>{const y=E[Z-1][0],t=TYPE[y];
+  if(ne>Z){ne--;fly(true);render();say(ne===Z?'رجعت الذرة متعادلة.':'نزعنا إلكترونًا من الأيون السالب.');return}
+  ne--;fly(true);render();const c=Z-ne,left=ne-core(Z);
+  if(t==='g'&&ne===Z-1)say('الغازات النبيلة غلافها الأخير ممتلئ ومستقر، فما تفقد إلكترونات في التفاعلات العادية.','warn');
+  else if(ne===0&&Z===1)say('صار <span class="ltr">H⁺</span> — يعني بروتون بس بدون أي إلكترون!','good');
+  else if(ne===0)say('نزعنا كل الإلكترونات! بقت نواة بس، وهذا ما يصير في التفاعلات العادية.','warn');
+  else if(NOB[ne]&&ne===core(Z)&&t!=='g')say(`صار توزيعه مثل الغاز النبيل <span class="ltr">${NOB[ne]}</span> — هذا أيون موجب مستقر.`,'good');
+  else if(ne<core(Z))say('هذا الإلكترون من غلاف داخلي ممتلئ — نزعه صعب جدًا وما يصير في التفاعلات العادية.','warn');
+  else if(t==='n')say(`اللافلزات عادةً تكسب إلكترونات بدل ما تفقدها، بس نقدر نجرب. الشحنة الآن <span class="ltr">+${c}</span>.`);
+  else say(`نزعنا إلكترونًا والشحنة الآن <span class="ltr">+${c}</span>. باقي ${left} عشان يوصل لتوزيع الغاز النبيل.`)};
+$('add').onclick=()=>{const y=E[Z-1][0],t=TYPE[y];
+  if(ne<Z){ne++;fly(false);render();say(ne===Z?'رجعت الذرة متعادلة.':'رجّعنا إلكترونًا للأيون الموجب.');return}
+  if(t==='g')return say('الغاز النبيل غلافه ممتلئ أصلًا وما يحتاج إلكترونات.','warn');
+  if(t==='m')return say('الفلزات ما تكسب إلكترونات عادةً — هي تفقدها وتكوّن أيونات موجبة. جرّب «انزع إلكترون».','warn');
+  if(t==='s')return say('أشباه الفلزات ما تكوّن أيونات سالبة بسهولة.','warn');
+  if(ne>=nextN(Z))return say('وصل لتوزيع الغاز النبيل والغلاف ممتلئ — ما يقبل إلكترونات أكثر.','warn');
+  ne++;fly(false);render();const need=nextN(Z)-ne;
+  if(!need)say(`كسبت الذرة إلكترونًا وصار توزيعها مثل <span class="ltr">${NOB[ne]}</span> — أيون سالب مستقر.`,'good');
+  else say(`كسبت إلكترونًا وشحنتها الآن <span class="ltr">${Z-ne}</span>. باقي ${need} عشان توصل لتوزيع الغاز النبيل.`)};
+$('rst').onclick=()=>{ne=Z;say('');render()};
+/* challenge */
+function newChal(){const ks=Object.keys(ION).filter(k=>E.findIndex(e=>e[0]===k)+1!==target);const y=ks[Math.floor(Math.random()*ks.length)];
+  target=E.findIndex(e=>e[0]===y)+1;Z=target;ne=Z;say('');
+  $('v-lab').classList.add('chal-mode');$('chal').classList.add('on');$('chal').innerHTML=`<small class="note">التحدي · نقاطك: ${won}</small><div>كوّن الأيون الشائع لعنصر <b>${E[Z-1][1]}</b></div><div class="note">تلميح: هل هو فلز يفقد، أو لافلز يكسب؟</div>`;render()}
+function endChal(){target=0;$('chal').classList.remove('on');$('v-lab').classList.remove('chal-mode');$('t-free').setAttribute('aria-selected','true');$('t-chal').setAttribute('aria-selected','false');say('');render()}
+function checkChal(){if(!target||Z!==target)return;const y=E[Z-1][0];if(Z-ne!==ION[y])return;
+  won++;target=-1;$('chal').innerHTML=`<small class="note">نقاطك: ${won}</small><div><b>صح!</b> كوّنت <span class="ltr">${common(y)}</span></div><div class="row"><button class="pri" id="chn">التحدي الجاي</button></div>`;
+  $('chn').onclick=newChal}
+$('t-chal').onclick=()=>{$('t-chal').setAttribute('aria-selected','true');$('t-free').setAttribute('aria-selected','false');newChal()};
+$('t-free').onclick=()=>{if(target)endChal()};
+
+/* quiz */
+const Q=[["التأين هو:",["إضافة أو نزع إلكترونات من الذرة","تغيير عدد البروتونات","انشطار النواة","تغيير عدد النيوترونات"],0,"التأين يتعلق بالإلكترونات فقط، النواة ما تتغير."],
+["لما ينزع إلكترون من ذرة الصوديوم يتكون:",["أيون سالب Na⁻","أيون موجب Na⁺","نظير جديد","جزيء"],1,"فقد إلكترون سالب يخلي الشحنة موجبة."],
+["الكلور يميل إلى:",["فقد 7 إلكترونات","كسب إلكترون ويصير Cl⁻","فقد إلكترون ويصير Cl⁺","ما يتفاعل"],1,"بكسب إلكترون واحد يوصل لتوزيع الأرغون المستقر."],
+["الأيون الذي يكوّنه المغنيسيوم Mg:",["Mg⁻","Mg²⁺","Mg²⁻","Mg³⁺"],1,"عنده إلكترونان في الغلاف الأخير، يفقدهما ويصير مثل النيون."],
+["كم إلكترون في الأيون Na⁺؟ (العدد الذري 11)",["11","12","10","1"],2,"فقد إلكترونًا واحدًا: 11 − 1 = 10."],
+["أي العناصر تكوّن غالبًا أيونات سالبة؟",["الفلزات","اللافلزات","الغازات النبيلة","كل العناصر"],1,"اللافلزات تكسب إلكترونات لتكمل غلافها الأخير."],
+["لماذا لا تتأين الغازات النبيلة بسهولة؟",["لأنها ثقيلة","لأن غلافها الأخير ممتلئ ومستقر","لأنها سائلة","لأن ما فيها إلكترونات"],1,"توزيعها الإلكتروني مستقر أصلًا."]];
+let qi=0,score=0;
+function quiz(){const b=$('quizbox');if(qi>=Q.length){b.innerHTML=`<h2>النتيجة: ${score} من ${Q.length}</h2><p>${score===Q.length?'ممتاز! فاهم التأين تمام.':score>=4?'زين! راجع الشرائح وجرب مرة ثانية.':'ولا يهمك، شوف العرض والمختبر وارجع.'}</p><button class="pri" id="again">أعد الاختبار</button>`;$('again').onclick=()=>{qi=0;score=0;quiz()};return}
+  const[q,o0,a0,x]=Q[qi];const ord=o0.map((_,i)=>i).sort(()=>Math.random()-.5);const o=ord.map(i=>o0[i]),a=ord.indexOf(a0);
+  b.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><p class="note">سؤال ${qi+1} من ${Q.length}</p><h2>${q}</h2><div class="opts">${o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div id="fb"></div>`;
+  b.querySelector('.opts').onclick=e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const i=+t.dataset.i;
+    b.querySelectorAll('.opts button').forEach((y,j)=>{y.disabled=true;if(j===a)y.classList.add('ok')});if(i!==a)t.classList.add('no');else score++;
+    $('fb').innerHTML=`<div class="msg ${i===a?'good':'warn'}"><b>${i===a?'صح!':'لا، الجواب الصح ظاهر بالأخضر.'}</b> ${x}</div><div class="ctrl"><button class="pri" id="nx">${qi===Q.length-1?'النتيجة':'التالي'}</button></div>`;
+    $('nx').onclick=()=>{qi++;quiz()}}}
+quiz();say('');render();route();
+}
+</script>
+</body>
+</html>
