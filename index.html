@@ -95,7 +95,7 @@ body.present .eq{font-size:clamp(22px,3.2vw,44px)}body.present .ctrl{margin-top:
 .opts button{text-align:start;padding:12px 16px;background:var(--bg);border-color:transparent}
 .opts button.ok{background:#1f9d55;color:#fff}.opts button.no{background:var(--an);color:#fff}
 .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--el);transition:width .3s}
-footer{text-align:center;color:var(--mut);padding:32px 16px;font-size:14.5px}
+footer{text-align:center;color:var(--mut);padding:32px 16px 40px;font-size:15px;border-top:1px solid var(--line);margin-top:16px}.credits{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:10px}.credits b{margin-bottom:4px;font:800 18px "Tajawal";color:var(--ink)}.credits span{color:var(--ink)}footer small{font-size:13.5px}
 .spin{transform-origin:200px 200px;animation:sp linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.pick,.dots span{transition:none}}
@@ -177,7 +177,15 @@ footer{text-align:center;color:var(--mut);padding:32px 16px;font-size:14.5px}
 
 <section class="view band" id="v-quiz"><div class="wrap q" id="quizbox"></div></section>
 
-<footer>مشروع كيمياء STEM · تأين الذرات</footer>
+<footer>
+  <div class="credits">
+    <b>مشروع تأين الذرات</b>
+    <span>الطالبان: علي المبارك وأحمد الشهري</span>
+    <span>بإشراف الأستاذ: محمد عسيري</span>
+    <span>مدرسة الرواد الثانوية</span>
+  </div>
+  <small>جميع الحقوق محفوظة © 2026</small>
+</footer>
 
 <script>
 {
